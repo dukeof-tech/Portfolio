@@ -51,9 +51,11 @@
 
       <h1 class="reveal">
         Hi, I'm
-        <span class="avatar avatar-inline">
+        <span class="avatar avatar-inline" data-cycle>
           <span aria-hidden="true">D</span>
-          <img src="assets/avatar.jpg" alt="" onerror="this.remove()">
+          <img class="is-on" src="assets/avatar.jpg" alt="" onerror="this.remove()">
+          <img src="assets/hero-headshot.jpg" alt="" onerror="this.remove()">
+          <img src="assets/hero-seated.jpg" alt="" onerror="this.remove()">
         </span>
         Duke.<br>
         Product Designer <span class="muted">&amp;</span> <span class="accent">Front-end Developer</span>
@@ -219,36 +221,42 @@
         <p class="eyebrow">Experience</p>
         <h2 id="exp-title">Where I've worked.</h2>
       </div>
-      <ol class="timeline reveal">
-        <li>
-          <div class="tl-date">2025 – Present <span class="tl-now">Now</span></div>
-          <div>
-            <p class="tl-role">Product Manager, Lead Designer &amp; Developer <span class="tl-org">· Adools Construct &amp; Designs</span></p>
-            <p class="tl-note">Joined as Lead Product Designer, then took on product and front-end. Leading <a href="fewsure.html">FewSure</a>, <a href="village-hub.html">Village Hub</a> and the <a href="adools.html">Adools website</a> from idea to launch.</p>
+      <div class="xp reveal" data-xp>
+        <div class="xp-bg" aria-hidden="true">
+          <div class="xp-layer is-on"><img src="assets/work/adools-experience.jpg" alt="" loading="lazy"></div>
+          <div class="xp-layer" style="--g1: #2F4BFF; --g2: #0B1033;"></div>
+          <div class="xp-layer" style="--g1: #7C5CFF; --g2: #160E33;"></div>
+          <div class="xp-layer" style="--g1: #12A4A0; --g2: #06201F;"></div>
+        </div>
+        <ol class="xp-list" aria-label="Companies I've worked with">
+          <li style="--i: 0;"><button type="button" class="xp-name is-active" data-index="0" aria-pressed="true" aria-controls="xp-detail">Adools<sup>'25</sup></button></li>
+          <li style="--i: 1;"><button type="button" class="xp-name" data-index="1" aria-pressed="false" aria-controls="xp-detail">My Quest<sup>'25</sup></button></li>
+          <li style="--i: 2;"><button type="button" class="xp-name" data-index="2" aria-pressed="false" aria-controls="xp-detail">Mebi<sup>'25</sup></button></li>
+          <li style="--i: 3;"><button type="button" class="xp-name" data-index="3" aria-pressed="false" aria-controls="xp-detail">Ufitfly<sup>'22</sup></button></li>
+        </ol>
+        <div class="xp-detail" id="xp-detail" aria-live="polite">
+          <div class="xp-panel is-on">
+            <p class="xp-meta">2025 – Present <span class="tl-now">Now</span></p>
+            <p class="xp-role">Product Manager, Lead Designer &amp; Developer</p>
+            <p class="xp-note">Joined as Lead Product Designer, then took on product and front-end. Leading <a href="fewsure.html">FewSure</a>, <a href="village-hub.html">Village Hub</a> and the <a href="adools.html">Adools website</a> from idea to launch.</p>
           </div>
-        </li>
-        <li>
-          <div class="tl-date">2025</div>
-          <div>
-            <p class="tl-role">Product Designer <span class="tl-org">· My Quest · Freelance</span></p>
-            <p class="tl-note">Designed the My Quest mobile app, from wireframes and prototypes to tested, refined flows.</p>
+          <div class="xp-panel" aria-hidden="true" inert>
+            <p class="xp-meta">2025 · Freelance</p>
+            <p class="xp-role">Product Designer</p>
+            <p class="xp-note">Designed the My Quest mobile app, from wireframes and prototypes to tested, refined flows.</p>
           </div>
-        </li>
-        <li>
-          <div class="tl-date">2025</div>
-          <div>
-            <p class="tl-role">Product Designer <span class="tl-org">· Mebi Technologies · Volunteer</span></p>
-            <p class="tl-note">Website and mobile app interfaces, refined through prototypes and usability testing.</p>
+          <div class="xp-panel" aria-hidden="true" inert>
+            <p class="xp-meta">2025 · Volunteer</p>
+            <p class="xp-role">Product Designer</p>
+            <p class="xp-note">Website and mobile app interfaces, refined through prototypes and usability testing.</p>
           </div>
-        </li>
-        <li>
-          <div class="tl-date">2022 – 2025</div>
-          <div>
-            <p class="tl-role">Graphic Designer <span class="tl-org">· Ufitfly</span></p>
-            <p class="tl-note">Marketing, social and brand design for a travel agency, plus support on the company website.</p>
+          <div class="xp-panel" aria-hidden="true" inert>
+            <p class="xp-meta">2022 – 2025</p>
+            <p class="xp-role">Graphic Designer</p>
+            <p class="xp-note">Marketing, social and brand design for a travel agency, plus support on the company website.</p>
           </div>
-        </li>
-      </ol>
+        </div>
+      </div>
     </section>
 
     <!-- ===== About ===== -->

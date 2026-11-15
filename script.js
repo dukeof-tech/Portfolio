@@ -255,4 +255,61 @@
       }, { threshold: 0.35 }).observe(el);
     });
   }
+
+  // Hero: photos take turns inside the name
+  var cycler = document.querySelector('[data-cycle]');
+  if (cycler && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var shots = function () { return cycler.querySelectorAll('img'); };
+    var idx = 0, timer = null, onScreen = true;
+    var next = function () {
+      var imgs = shots();
+      if (imgs.length < 2) return;
+      imgs[idx % imgs.length].classList.remove('is-on');
+      idx = (idx + 1) % imgs.length;
+      imgs[idx].classList.add('is-on');
+      cycler.classList.add('bump');
+      setTimeout(function () { cycler.classList.remove('bump'); }, 280);
+    };
+    var start = function () { if (!timer && onScreen && !document.hidden) timer = setInterval(next, 2200); };
+    var stop = function () { clearInterval(timer); timer = null; };
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        onScreen = entries[0].isIntersecting;
+        if (onScreen) start(); else stop();
+      }).observe(cycler);
+    }
+    document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else start(); });
+    start();
+  }
+
+  // Experience: pick a company to change the photo and details
+  var xp = document.querySelector('[data-xp]');
+  if (xp) {
+    var names = xp.querySelectorAll('.xp-name');
+    var layers = xp.querySelectorAll('.xp-layer');
+    var panels = xp.querySelectorAll('.xp-panel');
+    var current = 0;
+    var select = function (i) {
+      if (i === current) return;
+      current = i;
+      names.forEach(function (b, k) {
+        b.classList.toggle('is-active', k === i);
+        b.setAttribute('aria-pressed', k === i ? 'true' : 'false');
+      });
+      layers.forEach(function (l, k) { l.classList.toggle('is-on', k === i); });
+      panels.forEach(function (p, k) {
+        var on = k === i;
+        p.classList.toggle('is-on', on);
+        p.inert = !on;
+        if (on) p.removeAttribute('aria-hidden'); else p.setAttribute('aria-hidden', 'true');
+      });
+    };
+    var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    names.forEach(function (b) {
+      var i = Number(b.getAttribute('data-index'));
+      b.addEventListener('click', function () { select(i); });
+      b.addEventListener('focus', function () { select(i); });
+      if (fine) b.addEventListener('mouseenter', function () { select(i); });
+    });
+  }
 })();
