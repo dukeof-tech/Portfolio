@@ -91,13 +91,13 @@
     pill.addEventListener('pointercancel', end);
   });
 
-  // ---------- Lagos local time ----------
-  var timeEl = document.getElementById('lagos-time');
+  // ---------- Istanbul local time ----------
+  var timeEl = document.getElementById('local-time');
   function tick() {
     if (!timeEl) return;
     try {
       timeEl.textContent = new Intl.DateTimeFormat('en-GB', {
-        hour: '2-digit', minute: '2-digit', timeZone: 'Africa/Lagos'
+        hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Istanbul'
       }).format(new Date());
     } catch (e) { timeEl.textContent = ''; }
   }
