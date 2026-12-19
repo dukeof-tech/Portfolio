@@ -232,6 +232,32 @@
               .then(function () { state.textContent = 'Done'; el.classList.add('is-done'); return wait(2800); });
           }
         };
+      },
+      bible: function (el) {
+        var heard = el.querySelector('[data-heard]');
+        var verse = el.querySelector('[data-verse]');
+        var ref = el.querySelector('[data-ref]');
+        var lines = [
+          { said: '“…turn with me to John 3:16”', text: 'For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life.', ref: 'John 3:16 · KJV' },
+          { said: '“The Lord is my shepherd…”', text: 'The LORD is my shepherd; I shall not want.', ref: 'Psalm 23:1 · KJV' },
+          { said: '“…Philippians 4:13 says”', text: 'I can do all things through Christ which strengtheneth me.', ref: 'Philippians 4:13 · KJV' }
+        ];
+        var n = 0;
+        var put = function (l) { verse.textContent = l.text; ref.textContent = l.ref; };
+        return {
+          final: function () { heard.textContent = lines[0].said; put(lines[0]); el.classList.add('is-shown'); },
+          cycle: function () {
+            var l = lines[n++ % lines.length];
+            el.classList.remove('is-shown');
+            el.classList.add('is-listening');
+            heard.textContent = '';
+            return wait(500)
+              .then(function () { return tween(1300, function (t) { heard.textContent = l.said.slice(0, Math.round(l.said.length * t)); }); })
+              .then(function () { return wait(350); })
+              .then(function () { put(l); el.classList.add('is-shown'); return wait(3400); })
+              .then(function () { el.classList.remove('is-shown'); return wait(450); });
+          }
+        };
       }
     };
 
