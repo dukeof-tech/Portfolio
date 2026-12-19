@@ -601,11 +601,7 @@ svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width:
 @media (max-width: 640px) { .more-links { grid-template-columns: 1fr; } }
 
 /* Side projects page */
-.side { padding-bottom: 24px; }
-.side-media { position: relative; overflow: hidden; padding: 0; aspect-ratio: 16 / 8; min-height: 320px; }
-.side-head { margin-top: 40px; }
-.side-head h2 { font-size: clamp(32px, 5vw, 48px); letter-spacing: -0.04em; margin: 8px 0 12px; }
-.side-head .status { vertical-align: middle; }
+.side-media { position: relative; overflow: hidden; padding: 0; aspect-ratio: 16 / 8; min-height: 320px; margin: 16px 0; }
 @media (max-width: 640px) {
   .side-media { aspect-ratio: 1 / 1; min-height: 0; }
   .pv-bb-screen, .pv-bible-lg .pv-bb-screen { width: 88%; }
@@ -656,5 +652,3 @@ svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width:
   .process ol { grid-template-columns: 1fr; }
 }
 
-/* Side projects: space between entries */
-.side-more { padding-top: 56px; border-top: 1px solid var(--line); margin-top: 24px; }
