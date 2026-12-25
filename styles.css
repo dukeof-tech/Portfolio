@@ -3,16 +3,23 @@
    Colours, type and spacing live in the tokens below.
    ========================================================= */
 
+/* Geist and Geist Mono, hosted here (licence: assets/fonts/OFL.txt) */
+@font-face { font-family: "Geist"; font-weight: 400 700; font-display: swap; src: url(assets/fonts/geist-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Geist"; font-weight: 400 700; font-display: swap; src: url(assets/fonts/geist-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Geist Mono"; font-weight: 400 500; font-display: swap; src: url(assets/fonts/geist-mono-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Geist Mono"; font-weight: 400 500; font-display: swap; src: url(assets/fonts/geist-mono-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
 :root {
   --bg: #F6F4EF;
   --surface: #FFFFFF;
   --surface-2: #EFECE6;
   --text: #111214;
-  --muted: #6B6B72;
+  --muted: #67676E;
   --line: rgba(17, 18, 20, .08);
   --accent: #2F4BFF;
   --accent-ink: #FFFFFF;
   --accent-soft: rgba(47, 75, 255, .10);
+  --accent-text: #2F4BFF; /* accent text on --accent-soft */
   --green: #15803D;
   --green-soft: #DCFCE7;
   --dark: #111214;
@@ -43,6 +50,7 @@
     --accent: #6A80FF;
     --accent-ink: #0E0F12;
     --accent-soft: rgba(106, 128, 255, .16);
+    --accent-text: #8A9BFF;
     --green: #4ADE80;
     --green-soft: rgba(74, 222, 128, .12);
     --dark: #F3F3F5;
@@ -67,6 +75,7 @@
   --accent: #6A80FF;
   --accent-ink: #0E0F12;
   --accent-soft: rgba(106, 128, 255, .16);
+  --accent-text: #8A9BFF;
   --green: #4ADE80;
   --green-soft: rgba(74, 222, 128, .12);
   --dark: #F3F3F5;
@@ -95,7 +104,7 @@ body {
   -webkit-font-smoothing: antialiased;
   transition: background-color .3s ease, color .3s ease;
 }
-img { max-width: 100%; display: block; }
+img { max-width: 100%; height: auto; display: block; }
 a { color: inherit; }
 h1, h2, h3 { line-height: 1.1; letter-spacing: -0.03em; margin: 0; font-weight: 600; }
 h2 { font-size: clamp(28px, 4.5vw, 40px); }
@@ -251,7 +260,7 @@ svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width:
 .handle { position: absolute; width: 9px; height: 9px; background: #fff; border: 1.5px solid var(--accent); }
 .handle.tl { top: -11px; left: -11px; } .handle.tr { top: -11px; right: -11px; }
 .handle.bl { bottom: -11px; left: -11px; } .handle.br { bottom: -11px; right: -11px; }
-.spec { position: absolute; font: 11px var(--mono); background: var(--accent); color: #fff; padding: 2px 6px; border-radius: 4px; }
+.spec { position: absolute; font: 11px var(--mono); background: var(--accent); color: var(--accent-ink); padding: 2px 6px; border-radius: 4px; }
 .spec-pad { top: 22px; left: -46px; }
 .spec-w { bottom: -36px; left: 50%; transform: translateX(-50%); }
 
@@ -261,7 +270,7 @@ svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width:
 }
 .mc-label { font-size: 14px; color: #6B7280; }
 .mc-amount { font-size: 30px; font-weight: 600; letter-spacing: -0.03em; margin: 2px 0 4px; }
-.mc-change { font-size: 14px; color: #16A34A; margin-right: 20px; }
+.mc-change { font-size: 14px; color: #15803D; margin-right: 20px; }
 .mc-btn { display: inline-block; margin-top: 24px; padding: 12px 20px; border-radius: 999px; background: #2F4BFF; color: #fff; font-size: 15px; font-weight: 500; }
 
 .dc-code {
@@ -284,7 +293,7 @@ svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width:
 .project-body h3 { font-size: 28px; }
 .project-meta { font: 13px var(--mono); color: var(--muted); }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 6px 0 auto; }
-.tags li { font-size: 12.5px; padding: 5px 11px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-weight: 500; }
+.tags li { font-size: 12.5px; padding: 5px 11px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-text); font-weight: 500; }
 .link-arrow { display: inline-flex; align-items: center; gap: 6px; font-weight: 500; font-size: 15px; color: var(--text); text-decoration: none; margin-top: 14px; }
 .link-arrow svg { transition: transform .2s ease; }
 .project:hover .link-arrow svg, .link-arrow:hover svg { transform: translateX(4px); }
@@ -374,7 +383,7 @@ svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width:
 /* ---------- Services ---------- */
 .service { padding: 26px; display: flex; flex-direction: column; gap: 8px; }
 .service:hover { transform: translateY(-3px); box-shadow: var(--shadow-lift); }
-.service-icon { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); margin-bottom: 10px; }
+.service-icon { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent-text); margin-bottom: 10px; }
 .service-icon svg { width: 22px; height: 22px; }
 .service p { font-size: 15.5px; }
 
@@ -391,7 +400,7 @@ svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width:
 .quote blockquote { margin: 0; font-size: 16px; line-height: 1.6; }
 .quote blockquote p { margin: 0; }
 .quote figcaption { display: flex; align-items: center; gap: 12px; font-size: 14px; }
-.quote-avatar { position: relative; flex: none; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; overflow: hidden; background: var(--accent-soft); color: var(--accent); font-weight: 600; font-size: 15px; box-shadow: 0 0 0 2px var(--surface), 0 0 0 3px var(--line); }
+.quote-avatar { position: relative; flex: none; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; overflow: hidden; background: var(--accent-soft); color: var(--accent-text); font-weight: 600; font-size: 15px; box-shadow: 0 0 0 2px var(--surface), 0 0 0 3px var(--line); }
 .quote-avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .quote-who { display: flex; flex-direction: column; }
 /* A single review gets the full width and a larger voice */
@@ -417,7 +426,7 @@ svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width:
   width: 100%; padding: 12px 14px; border-radius: var(--radius-sm);
   border: 1px solid color-mix(in srgb, var(--dark-ink) 16%, transparent);
   background: color-mix(in srgb, var(--dark-ink) 6%, transparent);
-  color: inherit; font: 15px var(--font);
+  color: inherit; font: 16px var(--font); /* 16px stops iPhones zooming in */
 }
 .contact-form select option { color: #111214; }
 .contact-form textarea { resize: vertical; }
@@ -427,12 +436,17 @@ svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width:
 
 /* ---------- Footer ---------- */
 .footer { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 24px 0 48px; font-size: 14px; }
-.footer a { text-decoration: none; }
+.footer { align-items: center; }
+.footer a { display: inline-flex; align-items: center; min-height: 32px; text-decoration: none; }
+.footer a:hover { color: var(--text); }
+.footer-links { display: flex; flex-wrap: wrap; gap: 4px 20px; }
 
 /* ---------- Case study page ---------- */
 .cs-hero { padding-top: 140px; padding-bottom: 32px; }
-.back { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; color: var(--muted); font-size: 14px; margin-bottom: 28px; }
+.back { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; text-decoration: none; color: var(--muted); font-size: 14px; margin-bottom: 28px; }
 .back:hover { color: var(--text); }
+.cs-hero .btn .live-dot { margin-inline: 2px; }
+.not-found { min-height: 72vh; display: flex; flex-direction: column; justify-content: center; }
 .cs-hero h1 { font-size: clamp(36px, 6.5vw, 60px); letter-spacing: -0.045em; margin-bottom: 18px; }
 .cs-meta { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 32px; padding: 22px 24px; }
 .cs-meta dt { font: 12px var(--mono); color: var(--muted); margin-bottom: 4px; text-transform: uppercase; letter-spacing: .05em; }
@@ -458,6 +472,9 @@ svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width:
 /* ---------- Reveal on scroll ---------- */
 .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
 .js .reveal.in { opacity: 1; transform: none; }
+/* Top of each page: text shows straight away and only slides up */
+.js .hero .reveal, .js .cs-hero .reveal { opacity: 1; transform: none; transition: none; animation: rise .7s cubic-bezier(.2, .7, .2, 1); }
+@keyframes rise { from { transform: translateY(18px); } }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
@@ -550,7 +567,7 @@ svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width:
 .pv-village::before { content: ""; position: absolute; inset: auto -10% -40% -10%; height: 70%; background: radial-gradient(closest-side, rgba(194, 80, 46, .16), transparent); }
 .pv-vh-card { position: relative; width: 190px; background: #fff; border: 1px solid #EADFD3; border-radius: 22px; padding: 14px; display: grid; gap: 10px; justify-items: center; box-shadow: 0 18px 40px rgba(59, 42, 34, .14); }
 .pv-vh-head { width: 100%; display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 700; }
-.pv-vh-chip { font: 10px var(--mono); font-weight: 400; color: #C2502E; background: #FBEDE6; padding: 3px 7px; border-radius: 99px; }
+.pv-vh-chip { font: 10px var(--mono); font-weight: 400; color: #A8421F; background: #FBEDE6; padding: 3px 7px; border-radius: 99px; }
 .pv-vh-ring { position: relative; width: 92px; height: 92px; }
 .pv-vh-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); stroke-width: 9; stroke-linecap: round; }
 .pv-vh-track { stroke: #F3E9DF; }
@@ -558,7 +575,7 @@ svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width:
 .pv-village.is-done .pv-vh-bar { stroke: #3F9B5B; }
 .pv-vh-time { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; }
 .pv-vh-time b { font-size: 19px; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
-.pv-vh-time small { font-size: 10px; color: #8a7b70; }
+.pv-vh-time small { font-size: 10px; color: #7A6C61; }
 .pv-vh-btn { width: 100%; text-align: center; font-size: 11px; font-weight: 600; color: #FBF5EE; background: #3B2A22; border-radius: 99px; padding: 7px 0; }
 .pv-vh-toast { position: absolute; top: 14px; right: 14px; display: flex; gap: 10px; align-items: center; background: #2B201A; color: #FBF5EE; border-radius: 14px; padding: 10px 14px 10px 12px; box-shadow: 0 14px 30px rgba(43, 32, 26, .3); opacity: 0; transform: translateY(-14px) scale(.96); transition: opacity .25s ease, transform .25s ease; }
 .pv-village.is-done .pv-vh-toast { opacity: 1; transform: none; transition: opacity .4s ease, transform .5s cubic-bezier(.3, 1.4, .5, 1); }

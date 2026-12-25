@@ -8,6 +8,8 @@ A fast, static portfolio: plain HTML, CSS and JavaScript. There's no build step,
 site/
 ├── index.html        Homepage (hero, Design ↔ Code, work, about, skills, services, contact)
 ├── crost-flow.html   Crost Flow case study
+├── privacy.html, terms.html, 404.html
+├── robots.txt, sitemap.xml   Add new pages to the sitemap
 ├── styles.css        All styles; colours and fonts are tokens at the top
 ├── script.js         Theme toggle, Design ↔ Code switch, draggable skills, contact form
 ├── cv/               CV source (cv.html + Geist fonts)
@@ -34,7 +36,7 @@ Then open http://localhost:4321
 2. **Your CV:** `assets/Adeyemi-Dennis-CV.pdf`, downloaded by the "CV" button in the nav. To update it, edit `cv/cv.html`, print it to PDF (A4, no headers), and replace this file.
 3. **Testimonials:** in `index.html`, find `id="testimonials"`, remove the word `hidden`, and replace the 3 placeholder quotes with real ones.
 4. **Personal projects:** in `index.html`, replace the two "Personal project · In progress" cards. You can copy the Crost Flow card as a template, and `crost-flow.html` as a template for the case study page.
-5. **Crost Flow images:** these load straight from Behance right now. For reliability, download them from your Behance project into `assets/` and update the `src="…"` paths.
+5. **New images:** save them as WebP at 640, 1000 and 1600px wide in `assets/work/` and copy an existing `<img>` tag. The JPGs there are the originals.
 
 ## Contact form
 
@@ -45,7 +47,7 @@ The form opens the visitor's email app with the message pre-filled, so no server
 Open `styles.css`. The top of the file has the tokens:
 - `--accent` is the blue (`#2F4BFF` light, `#6A80FF` dark)
 - `--bg` / `--surface` are the background and card colours
-- `--font` / `--mono` are Geist and Geist Mono, from Google Fonts
+- `--font` / `--mono` are Geist and Geist Mono, hosted in `assets/fonts/`
 
 ## Put it online (free)
 

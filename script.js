@@ -119,8 +119,17 @@
   // ---------- Contact form -> opens email app ----------
   var form = document.getElementById('contact-form');
   if (form) {
+    form.addEventListener('input', function (e) { e.target.setCustomValidity(''); });
     form.addEventListener('submit', function (e) {
       e.preventDefault();
+      // Spaces alone don't count as an answer
+      var blank = ['name', 'message'].map(function (n) { return form.elements[n]; })
+        .find(function (el) { return !el.value.trim(); });
+      if (blank) {
+        blank.setCustomValidity(blank.name === 'name' ? 'Please add your name.' : 'Please write a short message.');
+        blank.reportValidity();
+        return;
+      }
       var d = new FormData(form);
       var subject = 'New enquiry: ' + d.get('type') + ' (from ' + d.get('name') + ')';
       var body = d.get('message') + '\n\n—\n' + d.get('name') + '\n' + d.get('email');
