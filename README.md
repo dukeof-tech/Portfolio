@@ -52,7 +52,7 @@ The Den's Music part shows what's playing now, or what was played last. `api/spo
 
 ## Music collection in the Den
 
-`music.js` holds the artists and albums, and `music.css` draws the records. They hang on the inside of a sphere that `music.js` fits to the screen; the one you point at comes forward at twice its size. Each album is one line: picture name, title, date, type, guest, text, and two colours for the record's label. Add `'ice'` or `'diamond'` after the colours for a special record (`assets/music/ice.svg`, `diamond.svg`). An album without label colours has no cover yet and shows a plain sleeve with its title. Covers are 720px square WebP files in `assets/music/<artist>/`. The page shows one artist for now; a second needs a way to switch between them.
+`music.js` holds the artists and albums, and `music.css` draws the records. They hang on the inside of a sphere that `music.js` fits to the screen; the one you point at comes forward at twice its size. Each album is one line: picture name, title, date, type, guest, text, and two colours for the record's label. Add `'ice'` or `'diamond'` after the colours for a special record (`assets/music/ice.svg`, `diamond.svg`). An album without label colours has no cover yet and shows a plain sleeve with its title. Covers are 720px square WebP files in `assets/music/<artist>/`. Each artist is one block in `ARTISTS`, and the names at the top of the collection switch between them (`#music/burna-boy`). Artists without records are in the `MORE` list and show as names that open Spotify. When you add records, update the line under "My collection" in `den.html` too (it is only seen before the script runs). Full-size covers are kept outside the site in `../album-covers/`.
 
 ## Change colours or fonts
 
