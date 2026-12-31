@@ -652,8 +652,6 @@ svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width:
   .next-project-media { aspect-ratio: 16 / 10; min-height: 0; }
   body { font-size: 16px; }
   .nav { padding-left: 14px; }
-  .nav-links span { display: none; }
-  .nav-links a { padding: 9px; }
   .logo { margin-right: 4px; }
   .hero { padding-top: 120px; }
   .section { padding-block: 40px; }
@@ -671,3 +669,22 @@ svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width:
   .process ol { grid-template-columns: 1fr; }
 }
 
+
+.den-link { margin: 4px 0 16px; justify-self: start; }
+
+/* Menu with six links: icons only once the labels stop fitting (names stay readable to screen readers) */
+@media (max-width: 860px) {
+  .nav-links span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .nav-links a { padding: 9px; }
+}
+@media (max-width: 480px) {
+  .nav-links li:has(a[href$="#about"]) { display: none; } /* the Den and the homepage both cover About */
+}
+@media (max-width: 374px) {
+  .nav-links a { padding: 7px; }
+  .nav-links { gap: 0; }
+}
+@media (max-width: 340px) {
+  .nav-links a { padding: 5px; }
+  .nav { gap: 2px; padding-left: 12px; }
+}

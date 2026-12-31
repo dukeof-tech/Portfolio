@@ -42,6 +42,18 @@ Then open http://localhost:4321
 
 The form opens the visitor's email app with the message pre-filled, so no server is needed. If you'd rather receive messages directly, sign up for a free form service such as Formspree, then set the form's `action` to their URL and remove the submit handler in `script.js`.
 
+## The station's materials
+
+`den.js` draws the station with real-world materials: painted hull panels, dark coating, blue paint, brushed metal, gold foil, windows and solar cells. The panel, foil and metal textures are painted by the graphics card when the page opens (`BAKE`), and `FS` lights them with sun, shadow and reflections. Each point of a part's outline is `[radius, height, material, glow]`; the material numbers are listed above `var parts`. `kit()` adds equipment boxes and `pipes()` adds pipes. If 3D isn't available, the page falls back to the plain list of panels.
+
+## Spotify in the Den
+
+The Den's Music part shows what's playing now, or what was played last. `api/spotify.js` runs on Vercel and asks Spotify; `spotify.js` draws the card. The keys are environment variables in Vercel and are never in this repo. The connection lasts 6 months, then the connect script has to be run again. The local preview can't run `api/`, so the card says Spotify is quiet there.
+
+## Music collection in the Den
+
+`music.js` holds the artists and albums, and `music.css` draws the records. They hang on the inside of a sphere that `music.js` fits to the screen; the one you point at comes forward at twice its size. Each album is one line: picture name, title, date, type, guest, text, and two colours for the record's label. Add `'ice'` or `'diamond'` after the colours for a special record (`assets/music/ice.svg`, `diamond.svg`). An album without label colours has no cover yet and shows a plain sleeve with its title. Covers are 720px square WebP files in `assets/music/<artist>/`. The page shows one artist for now; a second needs a way to switch between them.
+
 ## Change colours or fonts
 
 Open `styles.css`. The top of the file has the tokens:

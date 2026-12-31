@@ -1,0 +1,96 @@
+/* The Den: a 3D space station you explore. Dark theme is open space, light theme is a studio. */
+.den { position: relative; isolation: isolate; overflow: clip; background: #E1E4EA; --ink: #111214; --soft: #50545F; --rule: rgba(17, 18, 20, .16); --label: #2F4BFF; }
+:root[data-theme="dark"] .den { background: #03040A; --ink: #F3F5FF; --soft: #A7B0CC; --rule: rgba(255, 255, 255, .16); --label: #93A8FF; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .den { background: #03040A; --ink: #F3F5FF; --soft: #A7B0CC; --rule: rgba(255, 255, 255, .16); --label: #93A8FF; }
+}
+.den { color: var(--ink); min-height: 100svh; }
+.den-sky, .den-station { position: absolute; inset: 0; width: 100%; height: 100%; }
+.den-sky { z-index: -3; }
+.den-earth { position: absolute; z-index: -2; width: min(118svh, 1100px); aspect-ratio: 1; right: -24svh; bottom: -74svh; transition: transform 1.2s cubic-bezier(.5, 0, .15, 1); pointer-events: none; }
+.den[data-part="home"] .den-earth { transform: translate(-10svh, -42svh) scale(.92); }
+.den-station { z-index: -1; cursor: grab; touch-action: pan-y; }
+
+.den-side { width: min(1180px, 100% - 48px); min-height: 100svh; margin-inline: auto; padding: 104px 0 40px; display: flex; pointer-events: none; }
+.den-intro, .den-panels { width: 380px; display: flex; flex-direction: column; }
+.den-intro a, .den-panels > * { pointer-events: auto; }
+.den h1 { font-size: clamp(40px, 5vw, 60px); letter-spacing: -0.045em; line-height: 1; margin-bottom: 14px; }
+.den-intro > p { color: var(--soft); font-size: 17.5px; line-height: 1.5; max-width: 340px; }
+.den-list { list-style: none; margin: auto 0 18px; padding: 28px 0 0; }
+.den-list a { display: flex; align-items: center; justify-content: space-between; min-height: 42px; border-bottom: 1px solid var(--rule); font-size: 22px; font-weight: 500; letter-spacing: -0.02em; text-decoration: none; transition: padding .25s ease, color .2s ease; }
+.den-list a span, .den-label span { font: 400 13px var(--font); letter-spacing: 0; color: var(--soft); }
+.den-list a:hover, .den-list a.is-hot { padding-left: 12px; color: var(--label); }
+.den-intro .den-hint { font-size: 14.5px; }
+
+.den-panels { display: none; justify-content: center; }
+.den-panel { display: none; }
+.den-label { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; font-size: 16px; font-weight: 500; color: var(--label); }
+.den-panel h2 { font-size: clamp(32px, 3.8vw, 46px); letter-spacing: -0.04em; line-height: 1.04; margin-bottom: 16px; outline: none; }
+.den-panel > p:not(.den-label) { font-size: 17.5px; color: var(--soft); max-width: 360px; }
+.den-panel .link-arrow { color: var(--ink); min-height: 44px; margin-top: 10px; }
+.den-photo { width: 190px; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 62%; border-radius: 14px; margin-bottom: 18px; }
+.den-panel.is-off h2 { font-weight: 500; color: var(--soft); }
+.den-times { display: flex; gap: 32px; margin: 22px 0 0; }
+.den-times dt { font-size: 15px; color: var(--soft); }
+.den-times dd { margin: 0; font-size: 34px; letter-spacing: -0.04em; line-height: 1.2; }
+.den-controls { display: flex; gap: 8px; margin-top: 32px; }
+
+.den.is-open .den-intro { display: none; }
+.den.is-open .den-panels { display: flex; }
+.den-panel.is-on { display: block; }
+.den.can-move .den-panel.is-on { animation: den-in .5s .12s cubic-bezier(.2, .7, .2, 1) backwards; }
+@keyframes den-in { from { opacity: 0; transform: translateY(14px); } }
+
+#music h2 { text-wrap: balance; }
+/* Spotify: cover art stays whole, with small corners, as Spotify asks */
+.sp { max-width: 360px; }
+.sp-status { display: flex; align-items: center; gap: 10px; font-size: 16px; color: var(--soft); }
+.sp-bars { display: none; align-items: flex-end; gap: 2px; height: 14px; }
+.sp-bars i { width: 3px; height: 100%; background: var(--label); transform-origin: 50% 100%; animation: sp-bar .9s ease-in-out infinite alternate; }
+.sp-bars i:nth-child(2) { animation-duration: .65s; } .sp-bars i:nth-child(3) { animation-duration: 1.1s; }
+@keyframes sp-bar { from { transform: scaleY(.25); } }
+.sp[data-state="playing"] .sp-bars { display: flex; }
+.sp-track { display: flex; align-items: center; gap: 16px; margin: 18px 0 16px; }
+.sp-track img { flex: none; width: 96px; height: 96px; object-fit: contain; border-radius: 4px; }
+.sp-track > div { min-width: 0; }
+.sp-title { font-size: 21px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.25; overflow-wrap: anywhere; }
+.sp-artist { margin-top: 4px; font-size: 16px; color: var(--soft); overflow-wrap: anywhere; }
+.sp-progress { display: flex; align-items: center; gap: 12px; font-size: 13px; color: var(--soft); }
+.sp-line { flex: 1; height: 3px; background: var(--rule); border-radius: 2px; overflow: hidden; }
+.sp-line i { display: block; height: 100%; background: var(--ink); transform: scaleX(0); transform-origin: 0 50%; }
+.sp-link { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; margin-top: 10px; font-weight: 500; text-decoration: none; }
+.sp-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+.sp-icon { width: 24px; height: 24px; fill: currentColor; stroke: none; }
+.sp:not([data-state="playing"]) .sp-progress, .sp[data-state="off"] .sp-track, .sp[data-state="off"] .sp-link { display: none; }
+.den-list a span.is-live { color: var(--label); }
+
+/* Opening a #link shouldn't scroll the page: the panel is already in view */
+.den.has-3d .den-panel { scroll-margin-top: 100svh; }
+
+/* No 3D or no JavaScript: show every panel as a plain page */
+.den:not(.has-3d) .den-side { flex-direction: column; gap: 48px; }
+.den:not(.has-3d) .den-panels { display: flex; gap: 44px; width: auto; max-width: 560px; }
+.den:not(.has-3d) .den-panel { display: block; }
+.den:not(.has-3d) .den-controls, .den:not(.has-3d) .den-hint { display: none; }
+
+@media (max-height: 760px) and (min-width: 861px) {
+  .den-side { padding-top: 88px; padding-bottom: 20px; }
+  .den-list { padding-top: 12px; }
+  .den-list a { min-height: 36px; font-size: 19px; }
+}
+@media (max-width: 860px) {
+  .den-station { height: var(--stage); -webkit-mask-image: linear-gradient(#000 86%, transparent); mask-image: linear-gradient(#000 86%, transparent); }
+  .den { --stage: max(56svh, 400px); --globe: min(96vw, 58svh); }
+  .den-earth { width: var(--globe); right: calc(var(--globe) * -.42); bottom: auto; top: calc(var(--stage) - var(--globe) * .95); }
+  .den[data-part="home"] .den-earth { transform: translate(calc(var(--globe) * .08 - 50vw), 0) scale(1.02); }
+  .den-side { width: calc(100% - 32px); min-height: 0; padding: var(--stage) 0 40px; }
+  .den-intro, .den-panels { width: 100%; }
+  .den.is-open .den-side { min-height: 100svh; }
+  .den-panels { justify-content: flex-start; }
+  .den-list { margin-top: 0; }
+  .den-list a { min-height: 48px; }
+  .den-photo { width: 130px; }
+}
+
+/* The station redraws behind the menu, so a blurred menu would be redone every frame */
+.nav { background: color-mix(in srgb, var(--surface) 94%, transparent); backdrop-filter: none; -webkit-backdrop-filter: none; }
