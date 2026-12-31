@@ -82,7 +82,7 @@
   .den-station { height: var(--stage); -webkit-mask-image: linear-gradient(#000 86%, transparent); mask-image: linear-gradient(#000 86%, transparent); }
   .den { --stage: max(56svh, 400px); --globe: min(96vw, 58svh); }
   .den-earth { width: var(--globe); right: calc(var(--globe) * -.42); bottom: auto; top: calc(var(--stage) - var(--globe) * .95); }
-  .den[data-part="home"] .den-earth { transform: translate(calc(var(--globe) * .08 - 50vw), 0) scale(1.02); }
+  .den[data-part="home"] .den-earth { transform: translate(calc(var(--globe) * .2 - 50vw), 0) scale(1.02); }
   .den-side { width: calc(100% - 32px); min-height: 0; padding: var(--stage) 0 40px; }
   .den-intro, .den-panels { width: 100%; }
   .den.is-open .den-side { min-height: 100svh; }
