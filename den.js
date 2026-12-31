@@ -88,7 +88,7 @@
 
   // ---------- Earth and stars (redrawn every ten minutes, not every frame) ----------
   var earth = den.querySelector('.den-earth'), sky = den.querySelector('.den-sky');
-  var LAGOS = vec(6.45, 3.4), ISTANBUL = vec(41.01, 28.98);
+  var ISTANBUL = vec(41.01, 28.98);
   function drawEarth() {
     var dark = isDark(), S = earth.clientWidth, k = Math.min(window.devicePixelRatio || 1, 1.5);
     if (!S) return;
@@ -140,12 +140,10 @@
       c.globalAlpha = n * (.4 + .6 * p[2]); c.beginPath(); c.arc(p[0], p[1], q, 0, 7); c.fill();
     });
     c.globalAlpha = 1;
-    // Home: the two cities
-    var A = at(LAGOS), B = at(ISTANBUL);
-    c.strokeStyle = dark ? '#fff' : '#111214'; c.lineWidth = 1.6; c.lineCap = 'round'; c.setLineDash([2, 5]);
-    c.beginPath(); c.moveTo(A[0], A[1]); c.quadraticCurveTo((A[0] + B[0]) / 2 - R * .14, (A[1] + B[1]) / 2 - R * .08, B[0], B[1]); c.stroke(); c.setLineDash([]);
+    // Home
+    var B = at(ISTANBUL);
     c.font = '600 ' + Math.max(12, S / 48) + 'px Geist, sans-serif'; c.textBaseline = 'middle';
-    [[A, 'Lagos', -1], [B, 'Istanbul', 1]].forEach(function (p) {
+    [[B, 'Istanbul', 1]].forEach(function (p) {
       c.fillStyle = '#fff'; c.beginPath(); c.arc(p[0][0], p[0][1], 5, 0, 7); c.fill();
       c.fillStyle = '#2F4BFF'; c.beginPath(); c.arc(p[0][0], p[0][1], 3, 0, 7); c.fill();
       var tw = c.measureText(p[1]).width, bx = p[2] < 0 ? p[0][0] - tw - 26 : p[0][0] + 12, h = S / 48 + 14;
