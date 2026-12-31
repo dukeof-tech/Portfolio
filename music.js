@@ -29,7 +29,7 @@
   }, {
     id: 'burna-boy', code: 'BRN', name: 'Burna Boy', note: '7 records, 2015 to 2025',
     albums: [
-      ['on-a-spaceship', 'On a Spaceship', '2015-11-25', 'Album', '', 'Burna Boy’s second studio album. “Soke” is on it.'],
+      ['on-a-spaceship', 'On a Spaceship', '2015-11-25', 'Album', '', 'Burna Boy’s second studio album. “Soke” is on it.', ['#4A4C50', '#FFFFFF']],
       ['outside', 'Outside', '2018-01-26', 'Album', '', '“Ye” and “Heaven’s Gate” with Lily Allen are both on it.', ['#0E0E10', '#F7C531']],
       ['african-giant', 'African Giant', '2019-07-26', 'Album', '', 'The cover is based on Nigeria’s first 10 naira note. “On the Low” and “Killin Dem” are both on it.', ['#D8CFB8', '#7A2F1E']],
       ['twice-as-tall', 'Twice as Tall', '2020-08-14', 'Album', '', 'It won the Grammy for Best Global Music Album. “Wonderful” and “Real Life” are both on it.', ['#D98A2B', '#1A1206']],
@@ -62,7 +62,8 @@
   }];
   // Other artists Duke likes, without records of their own yet. Each name opens Spotify.
   var MORE = ['Sade', 'Asake', 'Frank Ocean', 'Willow', 'Yeat', 'Bad Bunny', 'Cleo Sol', 'Jay-Z', 'Pimmie', 'Zaylevelten', 'Tyler, The Creator', 'Young Thug', 'Giveon', 'Bryson Tiller', 'Gunna', 'Snoop Dogg', 'Lil Wayne', 'Sonder', 'Jhené Aiko', 'Kehlani', 'Samara Cyn', 'Camila Cabello', 'Tems', 'Taves', 'PartyNextDoor', 'Coco Jones', 'Seyi Vibez', 'Shallipopi', 'H.E.R.', 'Justin Bieber', 'Little Simz', 'Daniel Caesar', 'Summer Walker', 'Jessie Reyez', 'SZA', 'J Hus', 'Don Toliver', 'Jorja Smith', 'Sol ChYld',
-    'Baby Keem', 'Lil Durk', 'Brent Faiyaz', 'Jack Harlow', 'Kendrick Lamar', 'JID', '6lack', 'Travis Scott', 'Future', '21 Savage', 'Lojay', 'Ed Sheeran', 'Olamide', 'J. Cole', 'Metro Boomin', 'Stormzy', 'NF', 'BuzzCukes', 'Blaqbonez', 'Victony', 'Jon Bellion', 'Olivia Rodrigo', 'Fireboy DML', 'CKay', 'Dave', 'Central Cee', 'Koffee', 'Eminem', 'Coi Leray', 'Kid Cudi', 'Jerry King', 'ArrDee', 'Tion Wayne', 'Khaid', 'Billie Eilish', 'Omah Lay', 'Chris Brown', 'BoyWithUke', 'Black Sherif'];
+    'Baby Keem', 'Lil Durk', 'Brent Faiyaz', 'Jack Harlow', 'Kendrick Lamar', 'JID', '6lack', 'Travis Scott', 'Future', '21 Savage', 'Lojay', 'Ed Sheeran', 'Olamide', 'J. Cole', 'Metro Boomin', 'Stormzy', 'NF', 'BuzzCukes', 'Blaqbonez', 'Victony', 'Jon Bellion', 'Olivia Rodrigo', 'Fireboy DML', 'CKay', 'Dave', 'Central Cee', 'Koffee', 'Eminem', 'Coi Leray', 'Kid Cudi', 'Jerry King', 'ArrDee', 'Tion Wayne', 'Khaid', 'Billie Eilish', 'Omah Lay', 'Chris Brown', 'BoyWithUke', 'Black Sherif',
+    'Lil Baby', 'The Kid LAROI', 'Lil Nas X', 'Davido', 'Aṣa', 'Beyoncé', 'Polo G', 'Trippie Redd', 'Lil Yachty', 'Megan Thee Stallion', 'Cardi B', 'Falz', 'Bella Shmurda', 'Ruger', 'Ayra Starr', 'YNW Melly', 'DaBaby', 'Roddy Ricch', 'Kodak Black', 'The Weeknd', 'Selena Gomez', 'Ariana Grande', 'Rema', 'BNXN'];
 
   var box = document.querySelector('[data-collection]'), opener = document.querySelector('[data-collection-open]');
   if (!box || !opener || !box.showModal) return;
