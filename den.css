@@ -4,11 +4,11 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .den { background: #03040A; --ink: #F3F5FF; --soft: #A7B0CC; --rule: rgba(255, 255, 255, .16); --label: #93A8FF; }
 }
-.den { color: var(--ink); min-height: 100svh; }
+.den { color: var(--ink); min-height: 100svh; --globe: min(100svh, 72vw, 1100px); }
 .den-sky, .den-station { position: absolute; inset: 0; width: 100%; height: 100%; }
 .den-sky { z-index: -3; }
-.den-earth { position: absolute; z-index: -2; width: min(118svh, 1100px); aspect-ratio: 1; right: -24svh; bottom: -74svh; transition: transform 1.2s cubic-bezier(.5, 0, .15, 1); pointer-events: none; }
-.den[data-part="home"] .den-earth { transform: translate(-10svh, -42svh) scale(.92); }
+.den-earth { position: absolute; z-index: -2; width: var(--globe); aspect-ratio: 1; right: calc(var(--globe) * -.1); bottom: calc(var(--globe) * -.5); transition: transform 1.2s cubic-bezier(.5, 0, .15, 1); pointer-events: none; }
+.den[data-part="home"] .den-earth { transform: translate(calc(var(--globe) * -.05), calc(var(--globe) * -.27)) scale(1.085); }
 .den-station { z-index: -1; cursor: grab; touch-action: pan-y; }
 
 .den-side { width: min(1180px, 100% - 48px); min-height: 100svh; margin-inline: auto; padding: 104px 0 40px; display: flex; pointer-events: none; }
@@ -81,8 +81,8 @@
 @media (max-width: 860px) {
   .den-station { height: var(--stage); -webkit-mask-image: linear-gradient(#000 86%, transparent); mask-image: linear-gradient(#000 86%, transparent); }
   .den { --stage: max(56svh, 400px); --globe: min(96vw, 58svh); }
-  .den-earth { width: var(--globe); right: calc(var(--globe) * -.42); bottom: auto; top: calc(var(--stage) - var(--globe) * .95); }
-  .den[data-part="home"] .den-earth { transform: translate(calc(var(--globe) * .2 - 50vw), 0) scale(1.02); }
+  .den-earth { width: var(--globe); right: calc(var(--globe) * -.16); bottom: auto; top: calc(var(--stage) - var(--globe) * .95); }
+  .den[data-part="home"] .den-earth { transform: translate(calc(var(--globe) * .46 - 50vw), 0) scale(1.02); }
   .den-side { width: calc(100% - 32px); min-height: 0; padding: var(--stage) 0 40px; }
   .den-intro, .den-panels { width: 100%; }
   .den.is-open .den-side { min-height: 100svh; }
