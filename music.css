@@ -42,8 +42,8 @@
 
 /* More artists: just their names */
 .mc-space[hidden], .mc-more[hidden] { display: none; }
-.mc-more { list-style: none; align-content: start; display: flex; flex-wrap: wrap; gap: 6px 34px; min-height: 0; margin: 0; padding: 40px 28px 48px; overflow-y: auto; overscroll-behavior: contain; }
-.mc-more a { display: block; padding: 4px 0; font-size: clamp(26px, 3.1vw, 46px); font-weight: 500; letter-spacing: -0.04em; line-height: 1.2; color: var(--ink); text-decoration: none; }
+.mc-more { list-style: none; align-content: start; display: flex; flex-wrap: wrap; gap: 4px 28px; min-height: 0; margin: 14px 0 0; padding: 26px 28px 48px; overflow-y: auto; overscroll-behavior: contain; }
+.mc-more a { display: block; padding: 4px 0; font-size: clamp(24px, 2.3vw, 40px); font-weight: 500; letter-spacing: -0.04em; line-height: 1.2; color: var(--ink); text-decoration: none; }
 .mc-more:hover a { color: var(--soft); } .mc-more a:hover { color: var(--ink); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
 
 /* A record: --r is how wide the whole thing is compared with its sleeve */
@@ -99,7 +99,7 @@
   .mc.is-detail { grid-template-columns: minmax(0, 1fr); } .mc.is-detail .mc-all { display: none; }
   .mc-sheet { border-left: 0; } .mc-bar { padding: 0 20px; }
   .mc-head { padding: 16px 20px 0; } .mc-names { gap: 18px; } .mc-names a { font-size: 32px; } .mc-head p { font-size: 16px; }
-  .mc-more { padding: 26px 20px 40px; gap: 4px 22px; }
+  .mc-more { padding: 14px 20px 40px; gap: 4px 22px; }
   .mc-stage { grid-template-columns: 1fr 1fr; padding: 28px 20px 4px; } .mc-art { grid-column: 1 / -1; grid-row: 1; width: min(100%, 560px); } .mc-art .mc-vinyl { --r: 1.42; }
   .mc-turn { position: static; translate: none; margin-top: 10px; } .mc-turn[data-mc="prev"] { justify-self: start; margin-left: -12px; } .mc-turn[data-mc="next"] { justify-self: end; margin-right: -12px; }
   .mc-info { padding: 8px 20px 48px; } .mc-info h3 { font-size: 27px; } .mc-text { font-size: 17.5px; } .mc-facts { grid-template-columns: 104px 1fr; }

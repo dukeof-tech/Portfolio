@@ -61,7 +61,8 @@
     ]
   }];
   // Other artists Duke likes, without records of their own yet. Each name opens Spotify.
-  var MORE = ['Sade', 'Asake', 'Frank Ocean', 'Willow', 'Yeat', 'Bad Bunny', 'Cleo Sol', 'Jay-Z', 'Pimmie', 'Zaylevelten', 'Tyler, The Creator', 'Young Thug', 'Giveon', 'Bryson Tiller', 'Gunna', 'Snoop Dogg', 'Lil Wayne', 'Sonder', 'Jhené Aiko', 'Kehlani', 'Samara Cyn', 'Camila Cabello', 'Tems', 'Taves', 'PartyNextDoor', 'Coco Jones', 'Seyi Vibez', 'Shallipopi', 'H.E.R.', 'Justin Bieber', 'Little Simz', 'Daniel Caesar', 'Summer Walker', 'Jessie Reyez', 'SZA', 'J Hus', 'Don Toliver', 'Jorja Smith', 'Sol ChYld'];
+  var MORE = ['Sade', 'Asake', 'Frank Ocean', 'Willow', 'Yeat', 'Bad Bunny', 'Cleo Sol', 'Jay-Z', 'Pimmie', 'Zaylevelten', 'Tyler, The Creator', 'Young Thug', 'Giveon', 'Bryson Tiller', 'Gunna', 'Snoop Dogg', 'Lil Wayne', 'Sonder', 'Jhené Aiko', 'Kehlani', 'Samara Cyn', 'Camila Cabello', 'Tems', 'Taves', 'PartyNextDoor', 'Coco Jones', 'Seyi Vibez', 'Shallipopi', 'H.E.R.', 'Justin Bieber', 'Little Simz', 'Daniel Caesar', 'Summer Walker', 'Jessie Reyez', 'SZA', 'J Hus', 'Don Toliver', 'Jorja Smith', 'Sol ChYld',
+    'Baby Keem', 'Lil Durk', 'Brent Faiyaz', 'Jack Harlow', 'Kendrick Lamar', 'JID', '6lack', 'Travis Scott', 'Future', '21 Savage', 'Lojay', 'Ed Sheeran', 'Olamide', 'J. Cole', 'Metro Boomin', 'Stormzy', 'NF', 'BuzzCukes', 'Blaqbonez', 'Victony', 'Jon Bellion', 'Olivia Rodrigo', 'Fireboy DML', 'CKay', 'Dave', 'Central Cee', 'Koffee', 'Eminem', 'Coi Leray', 'Kid Cudi', 'Jerry King', 'ArrDee', 'Tion Wayne', 'Khaid', 'Billie Eilish', 'Omah Lay', 'Chris Brown', 'BoyWithUke', 'Black Sherif'];
 
   var box = document.querySelector('[data-collection]'), opener = document.querySelector('[data-collection-open]');
   if (!box || !opener || !box.showModal) return;
