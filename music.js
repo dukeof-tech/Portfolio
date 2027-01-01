@@ -1,5 +1,6 @@
 // The music collection in the Den: every album is a vinyl. Covers live in assets/music/<artist>/<album>.webp
 (function () {
+  if (!window.denWall) return;
   // One line per album: picture name, title, date, type, guest, text, the record label's [background, ink],
   // and a special look for the record if it has one ('ice' or 'diamond').
   // No label colours means there is no cover yet: the sleeve shows the title instead.
@@ -65,31 +66,22 @@
     'Baby Keem', 'Lil Durk', 'Brent Faiyaz', 'Jack Harlow', 'Kendrick Lamar', 'JID', '6lack', 'Travis Scott', 'Future', '21 Savage', 'Lojay', 'Ed Sheeran', 'Olamide', 'J. Cole', 'Metro Boomin', 'Stormzy', 'NF', 'BuzzCukes', 'Blaqbonez', 'Victony', 'Jon Bellion', 'Olivia Rodrigo', 'Fireboy DML', 'CKay', 'Dave', 'Central Cee', 'Koffee', 'Eminem', 'Coi Leray', 'Kid Cudi', 'Jerry King', 'ArrDee', 'Tion Wayne', 'Khaid', 'Billie Eilish', 'Omah Lay', 'Chris Brown', 'BoyWithUke', 'Black Sherif',
     'Lil Baby', 'The Kid LAROI', 'Lil Nas X', 'Davido', 'Aṣa', 'Beyoncé', 'Polo G', 'Trippie Redd', 'Lil Yachty', 'Megan Thee Stallion', 'Cardi B', 'Falz', 'Bella Shmurda', 'Ruger', 'Ayra Starr', 'YNW Melly', 'DaBaby', 'Roddy Ricch', 'Kodak Black', 'The Weeknd', 'Selena Gomez', 'Ariana Grande', 'Rema', 'BNXN'];
 
-  var box = document.querySelector('[data-collection]'), opener = document.querySelector('[data-collection-open]');
-  if (!box || !opener || !box.showModal) return;
-  opener.hidden = false;
-  var den = document.querySelector('.den'), grid = box.querySelector('.mc-wall'), space = box.querySelector('.mc-space'), sheet = box.querySelector('.mc-sheet'), others = box.querySelector('.mc-more');
-  MORE.forEach(function (name) {
-    var li = document.createElement('li'), a = document.createElement('a');
-    a.href = 'https://open.spotify.com/search/' + encodeURIComponent(name) + '/artists'; a.target = '_blank'; a.rel = 'noopener'; a.textContent = name;
-    li.append(a); others.append(li);
-  });
-  var $ = function (k) { return box.querySelector('[data-mc="' + k + '"]'); };
-  var artist = ARTISTS[0], current = -1, built = null, items = [], showName;
-  function records(who) {
-    return who.albums.map(function (a, i) {
+  var make = denWall.make;
+  var groups = ARTISTS.map(function (who) {
+    return { id: who.id, name: who.name, note: who.note, items: who.albums.map(function (a, i) {
       return { id: a[0], title: a[1], date: a[2], type: a[3], with: a[4], text: a[5], label: a[6], look: a[7], code: who.code + '-' + ('00' + (i + 1)).slice(-3), src: a[6] && 'assets/music/' + who.id + '/' + a[0] + '.webp' };
-    });
-  }
-  // The button says who is inside, and the names at the top of the collection switch between them
+    }) };
+  });
+  // The button says who is inside
   var names = ARTISTS.map(function (a) { return a.name; }), total = ARTISTS.reduce(function (n, a) { return n + a.albums.length; }, 0);
-  opener.querySelector('small').textContent = (names.length > 1 ? names.slice(0, -1).join(', ') + ' and ' : '') + names[names.length - 1] + ', ' + total + ' records';
-  ARTISTS.push({ id: 'more', name: 'More artists', note: MORE.length + ' others I like. Pick one to find them on Spotify.', albums: [] });
-  ARTISTS.forEach(function (a) { var l = document.createElement('a'); l.href = '#music/' + a.id; l.textContent = a.name; $('names').append(l); });
-  function make(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
+  var small = document.querySelector('[data-collection-open="music"] small');
+  if (small) small.textContent = (names.length > 1 ? names.slice(0, -1).join(', ') + ' and ' : '') + names[names.length - 1] + ', ' + total + ' records';
+  groups.push({ id: 'more', name: 'More artists', note: MORE.length + ' others I like. Pick one to find them on Spotify.', items: [], links: MORE.map(function (name) {
+    return [name, 'https://open.spotify.com/search/' + encodeURIComponent(name) + '/artists'];
+  }) });
 
   // A sleeve with its record behind it. It is decoration: the name is always written beside it.
-  function vinyl(it) {
+  function vinyl(it, artist) {
     var v = make('span', 'mc-vinyl'), disc = make('span', 'mc-disc'), label = make('span', 'mc-label'), sleeve = make('span', 'mc-sleeve');
     v.setAttribute('aria-hidden', 'true');
     if (it.label) { label.style.background = it.label[0]; label.style.color = it.label[1]; }
@@ -100,160 +92,16 @@
     v.append(disc, sleeve); return v;
   }
 
-  function build() {
-    if (built === artist) return; built = artist; items = records(artist); current = -1; grid.replaceChildren();
-    $('note').textContent = artist.note;
-    var here;
-    others.hidden = artist.id !== 'more'; space.hidden = !others.hidden;
-    [].forEach.call($('names').children, function (l, i) { if (ARTISTS[i] === artist) { l.setAttribute('aria-current', 'true'); here = l; } else l.removeAttribute('aria-current'); });
-    showName = function () { var n = $('names'); n.scrollLeft = here.offsetLeft - (n.clientWidth - here.offsetWidth) / 2; };
-    items.forEach(function (it, i) {
-      var li = make('li'), b = make('button', 'mc-tile');
-      b.type = 'button';
-      var pop = make('span', 'mc-pop'), tag = make('span', 'mc-tag');
-      tag.append(make('span', 'mc-name', it.title), make('span', 'mc-code', it.code)); pop.append(vinyl(it), tag); b.append(pop);
-      b.addEventListener('click', function () { go(it.id); });
-      li.append(b); grid.append(li);
-    });
-  }
-  // The wall is the inside of a sphere. Everything is measured in record widths, projected by hand,
-  // then scaled by k so the whole wall fits the space. Hovered records come forward, flat, at twice their size.
-  var TALL = .82;
-  function plan(cols, W, H, GAP_X, GAP_Y) {
-    var BEND = W < 700 ? .46 : .74, n = items.length, rows = Math.ceil(n / cols), counts = [], spots = [], i, j;
-    for (i = 0; i < rows; i++) counts.push(Math.floor(n / rows));
-    // spare records go to the middle rows first
-    var order = counts.map(function (_, k) { return k; }).sort(function (a, b) { return Math.abs(a - (rows - 1) / 2) - Math.abs(b - (rows - 1) / 2); });
-    for (i = 0; i < n % rows; i++) counts[order[i]]++;
-    var wide = Math.max.apply(null, counts), R = Math.max((wide - 1) * GAP_X, (rows - 1) * GAP_Y) / 2 / BEND, P = R * 1.15, bx = 0, by = 0, deep = 0;
-    for (i = 0; i < rows; i++) for (j = 0; j < counts[i]; j++) {
-      var t = (j - (counts[i] - 1) / 2) * GAP_X / R, f = (i - (rows - 1) / 2) * GAP_Y / R;
-      var o = { t: t, f: f, x: R * Math.sin(t) * Math.cos(f), y: R * Math.sin(f), z: R - R * Math.cos(t) * Math.cos(f) };
-      var xs = [], ys = [];
-      [[-.5, -.5], [.5, -.5], [-.5, .5], [.5, .5], [TALL - .5, -.5], [TALL - .5, .5]].forEach(function (q) {
-        var u = q[0], v = q[1] * TALL, z1 = v * Math.sin(f), y1 = v * Math.cos(f), x = o.x + u * Math.cos(t) - z1 * Math.sin(t), z = o.z + u * Math.sin(t) + z1 * Math.cos(t), m = P / (P - z);
-        if (u !== .5) { xs.push(x * m); ys.push((o.y + y1) * m); }
-        bx = Math.max(bx, Math.abs(x * m)); by = Math.max(by, Math.abs((o.y + y1) * m)); deep = Math.max(deep, z);
-      });
-      // how big the sleeve looks where it hangs, so that twice that size is a true 2x
-      o.m = Math.max(Math.max.apply(null, xs) - Math.min.apply(null, xs), Math.max.apply(null, ys) - Math.min.apply(null, ys)) / TALL;
-      spots.push(o);
-    }
-    return { spots: spots, cols: cols, gx: GAP_X, gy: GAP_Y, R: R, P: P, deep: deep, k: Math.min((W - 40) / 2 / bx, (H - 36) / 2 / by) };
-  }
-  function layout() {
-    var W = space.clientWidth, H = space.clientHeight, best = null;
-    if (!W || !H || !items.length) return;
-    for (var c = 2; c <= items.length; c++) { var p = plan(c, W, H, 1.13, .97); if (!best || p.k > best.k) best = p; }
-    // then spread out into whatever space is left without shrinking the records
-    var full = best.k * .96, g, wider;
-    for (g = 1.25; g > .97; g -= .03) { wider = plan(best.cols, W, H, best.gx, g); if (wider.k >= full) { best = wider; break; } }
-    for (g = 1.4; g > 1.13; g -= .03) { wider = plan(best.cols, W, H, g, best.gy); if (wider.k >= full) { best = wider; break; } }
-    // A wall of few records has big ones: shrink it a little so that twice the size still fits, and on very
-    // short screens let them grow a bit less than twice. 48 is the height of a name tag.
-    var room = Math.min.apply(null, best.spots.map(function (o) { return Math.min((W - 36) / (2 * o.m), (H - 74) / (2 * o.m * TALL)); }));
-    best.k = Math.max(Math.min(best.k, room), best.k * .8);
-    best.spots.forEach(function (o) { o.big = Math.min(2 * o.m, (W - 36) / best.k, (H - 74) / (best.k * TALL)); });
-    var k = best.k, P = best.P, R = best.R, px = function (v) { return (v * k).toFixed(2) + 'px'; }, rad = function (v) { return v.toFixed(4) + 'rad'; };
-    space.style.perspective = px(P); grid.style.setProperty('--w', px(1));
-    var near = Math.min(best.deep + .3, P * .6), mt = P / (P - near);
-    best.spots.forEach(function (o, i) { grid.children[i].style.setProperty('--px', (1 / o.big).toFixed(4) + 'px'); });
-    var tags = best.spots.map(function (o, i) { return (grid.children[i].querySelector('.mc-tag').offsetHeight + 1) * o.big + 12; });
-    best.spots.forEach(function (o, i) {
-      var li = grid.children[i], m = P / (P - o.z), big = o.big;
-      var hw = big * k / 2, hh = big * k * TALL / 2, tag = tags[i];
-      var lim = function (v, lo, hi) { return lo > hi ? (lo + hi) / 2 : Math.max(lo, Math.min(hi, v)); };
-      var sx = lim(o.x * m * k, hw - W / 2 + 16, W / 2 - hw - 16), sy = lim(o.y * m * k, hh - H / 2 + 14, H / 2 - hh - tag - 10);
-      li.style.transform = 'translate3d(' + px(o.x) + ',' + px(o.y) + ',' + px(o.z) + ') rotateY(' + rad(-o.t) + ') rotateX(' + rad(o.f) + ')';
-      li.style.setProperty('--pop', 'rotateX(' + rad(-o.f) + ') rotateY(' + rad(o.t) + ') translate3d(' + (sx / mt - o.x * k).toFixed(2) + 'px,' + (sy / mt - o.y * k).toFixed(2) + 'px,' + px(near - o.z) + ') scale(' + (big / mt).toFixed(4) + ')');
-    });
-    // Lines of the sphere behind the records, drawn with the same projection
-    var path = '', line = function (at) {
-      var on = false;
-      for (var q = -1.3; q <= 1.3; q += .05) {
-        var a = at(q), z = R - R * Math.cos(a[0]) * Math.cos(a[1]), m = P / (P - z);
-        if (z > P * .82) { on = false; continue; }
-        path += (on ? 'L' : 'M') + (W / 2 + R * Math.sin(a[0]) * Math.cos(a[1]) * m * k).toFixed(1) + ' ' + (H / 2 + R * Math.sin(a[1]) * m * k).toFixed(1); on = true;
-      }
-    };
-    for (var n = -9; n <= 9; n++) { (function (n) {
-      var a = (n + .5) * best.gx / R, b = (n + .5) * best.gy / R;
-      if (Math.abs(a) < 1.25) line(function (q) { return [a, q]; });
-      if (Math.abs(b) < 1.25) line(function (q) { return [q, b]; });
-    })(n); }
-    box.querySelector('.mc-lines path').setAttribute('d', path);
-  }
-  if (window.ResizeObserver) new ResizeObserver(layout).observe(space); else window.addEventListener('resize', layout);
-  // The wall leans a little towards the pointer
-  if (matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
-    var asked = 0;
-    space.addEventListener('pointermove', function (e) {
-      if (asked) return;
-      asked = requestAnimationFrame(function () {
-        asked = 0; var b = space.getBoundingClientRect();
-        grid.style.transform = 'rotateY(' + ((e.clientX - b.left) / b.width - .5) * 5 + 'deg) rotateX(' + (.5 - (e.clientY - b.top) / b.height) * 4 + 'deg)';
-      });
-    });
-    space.addEventListener('pointerleave', function () { grid.style.transform = ''; });
-  }
-
-  function tile(i) { return grid.children[i] && grid.children[i].firstChild; }
-
-  // Addresses: #music/drake is the grid and #music/drake/views is one object
-  function path(id) { return '#music/' + artist.id + (id ? '/' + id : ''); }
-  function go(id) { history.pushState(null, '', path(id)); sync(true); }
-  function leave() { history.pushState(null, '', '#music'); sync(true); }
-
-  function sync(focus) {
-    var p = location.hash.slice(1).split('/'), who = p[0] === 'music' && ARTISTS.find(function (a) { return a.id === p[1]; }), was = current, changed = who && who !== built;
-    if (!who) {
-      if (box.open) { box.close(); if (focus) opener.focus(); }
-      den.classList.remove('is-covered'); document.documentElement.classList.remove('mc-open'); current = -1; return;
-    }
-    artist = who; if (changed) was = -1;
-    build();
-    if (!box.open) { box.showModal(); box.focus(); document.documentElement.classList.add('mc-open'); den.classList.add('is-covered'); layout(); }
-    else if (changed) layout();
-    current = items.findIndex(function (it) { return it.id === p[2]; });
-    box.classList.toggle('is-detail', current >= 0);
-    sheet.hidden = current < 0;
-    if (changed || was < 0 !== current < 0) showName();
-    [].forEach.call(grid.children, function (li, i) { li.firstChild.classList.toggle('is-on', i === current); if (i === current) li.firstChild.setAttribute('aria-current', 'true'); else li.firstChild.removeAttribute('aria-current'); });
-    if (current < 0) { if (was >= 0 && tile(was)) tile(was).focus({ preventScroll: true }); return; }
-    var it = items[current];
-    $('code').textContent = it.code; $('title').textContent = it.title; $('text').textContent = it.text;
-    $('art').replaceChildren(vinyl(it)); spin(true);
-    $('date').textContent = new Date(it.date.length < 8 ? it.date + '-15T12:00:00' : it.date + 'T12:00:00').toLocaleDateString('en-GB', { day: it.date.length < 8 ? undefined : 'numeric', month: 'long', year: 'numeric' });
-    $('type').textContent = it.type; $('artist').textContent = artist.name + (it.with ? ' and ' + it.with : '');
-    $('listen').href = 'https://open.spotify.com/search/' + encodeURIComponent(artist.name + ' ' + it.title.replace(/’/g, "'").replace('…', '')) + '/albums';
-    $('share').textContent = 'Share';
-    sheet.scrollTop = 0;
-    if (was < 0) $('title').focus({ preventScroll: true });
-  }
-  function spin(on) {
-    $('art').classList.toggle('is-still', !on);
-    $('art').setAttribute('aria-label', items[current].title + ' on vinyl. ' + (on ? 'Stop the record' : 'Spin the record'));
-  }
-  function turn(by) { history.replaceState(null, '', path(items[(current + by + items.length) % items.length].id)); sync(true); }
-
-  opener.addEventListener('click', function () { go(); });
-  $('close-all').addEventListener('click', leave);
-  $('close').addEventListener('click', function () { go(); });
-  $('art').addEventListener('click', function () { spin(this.classList.contains('is-still')); });
-  $('prev').addEventListener('click', function () { turn(-1); });
-  $('next').addEventListener('click', function () { turn(1); });
-  $('share').parentNode.addEventListener('click', function () {
-    var url = location.href, title = items[current].title + ' · Duke’s Den';
-    var said = function (t) { $('share').textContent = t; };
-    if (navigator.share && matchMedia('(pointer: coarse)').matches) navigator.share({ title: title, url: url }).catch(function () {});
-    else if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { said('Link copied'); }, function () { said('Copy the address above'); });
+  denWall({
+    root: 'music', title: 'My collection', groups: groups, spins: true,
+    words: { groups: 'Artists', sheet: 'Album details', close: 'Close this album', prev: 'Previous album', next: 'Next album' },
+    wide: .82, tall: .82, gapX: [1.13, 1.4], gapY: [.97, 1.25], least: .8,
+    art: vinyl,
+    by: function (it, artist) { return artist.name + (it.with ? ' and ' + it.with : ''); },
+    facts: function (it) {
+      var month = it.date.length < 8;
+      return [['Released', new Date(it.date + (month ? '-15' : '') + 'T12:00:00').toLocaleDateString('en-GB', { day: month ? undefined : 'numeric', month: 'long', year: 'numeric' })], ['Type', it.type]];
+    },
+    link: function (it, artist) { return ['Find it on Spotify', 'https://open.spotify.com/search/' + encodeURIComponent(artist.name + ' ' + it.title.replace(/’/g, "'").replace('…', '')) + '/albums']; }
   });
-  box.addEventListener('cancel', function (e) { e.preventDefault(); });
-  box.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); if (current >= 0) go(); else leave(); }
-    else if (current >= 0 && e.key === 'ArrowRight') { e.preventDefault(); turn(1); }
-    else if (current >= 0 && e.key === 'ArrowLeft') { e.preventDefault(); turn(-1); }
-  });
-  window.addEventListener('popstate', function () { sync(false); });
-  sync(false);
 })();

@@ -1,4 +1,4 @@
-/* The music collection: records on plain paper, with a detail sheet beside them */
+/* The walls in the Den: records and posters on plain paper, with a detail sheet beside them */
 .mc-open { overflow: hidden; }
 .mc { --paper: #F6F6F3; --ink: #17181A; --soft: #62625F; --rule: #DEDEDA; --edge: rgba(17, 18, 20, .12); --shade: 0 10px 22px rgba(17, 18, 20, .16);
   width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--paper); color: var(--ink); overflow: hidden; }
@@ -24,12 +24,12 @@
 .mc-names a:hover, .mc-names a[aria-current] { color: var(--ink); } .mc-names a:not([aria-current]) { font-weight: 500; }
 .mc-head p { margin: 0; font-size: 16.5px; line-height: 1.4; color: var(--soft); }
 
-/* The wall: the inside of a sphere. music.js places the records and works out --w, --pop and --px */
+/* The wall: the inside of a sphere. wall.js places everything and works out --w, --tall, --pop and --px */
 .mc-space { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
 .mc-lines { position: absolute; inset: 0; width: 100%; height: 100%; }
 .mc-lines path { fill: none; stroke: var(--rule); stroke-width: 1; }
 .mc-wall { list-style: none; position: absolute; left: 50%; top: 50%; width: 0; height: 0; margin: 0; padding: 0; transform-style: preserve-3d; transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
-.mc-wall li { position: absolute; width: var(--w); height: calc(var(--w) * .82); left: calc(var(--w) / -2); top: calc(var(--w) * -.41); transform-style: preserve-3d; }
+.mc-wall li { position: absolute; width: var(--w); height: calc(var(--w) * var(--tall)); left: calc(var(--w) / -2); top: calc(var(--w) * var(--tall) / -2); transform-style: preserve-3d; }
 .mc-tile { display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; transform-style: preserve-3d; }
 .mc-pop { display: block; pointer-events: none; transition: transform .4s cubic-bezier(.2, .8, .2, 1); }
 .mc-tag { position: absolute; left: 0; top: 100%; display: flex; align-items: baseline; gap: calc(var(--px) * 10); width: max-content; max-width: 100%; margin-top: calc(var(--px) * 10); padding: calc(var(--px) * 5) calc(var(--px) * 11); border-radius: calc(var(--px) * 9); background: var(--ink); color: var(--paper); opacity: 0; transition: opacity .2s; }
@@ -70,6 +70,10 @@
 .mc-label b { top: 18%; font-size: 3cqw; font-weight: 600; letter-spacing: -0.03em; } .mc-label i { bottom: 20%; font: 400 1.9cqw/1 var(--mono); }
 
 
+/* A poster is a tall sleeve with nothing behind it */
+.mc-vinyl.is-poster { --r: .66667; } .is-poster .mc-sleeve { width: 100%; aspect-ratio: auto; }
+div.mc-art { width: min(100%, 34vh, 340px); cursor: default; } .mc-art .mc-vinyl.is-poster { --r: .66667; }
+
 .mc-sheet { border-left: 1px solid var(--rule); }
 .mc-stage { position: relative; display: grid; place-items: center; padding: 28px 72px; }
 .mc-art { display: block; width: min(100%, 72vh, 640px); padding: 0; border: 0; border-radius: 6px; background: none; color: inherit; font: inherit; cursor: pointer; }
@@ -93,14 +97,14 @@
 .mc-open-btn[hidden] { display: none; }
 .mc-open-btn:hover { border-color: var(--label); }
 .mc-open-btn small { display: block; font-size: 14px; font-weight: 400; color: var(--soft); }
-.mc-stack { flex: none; display: flex; } .mc-stack img { width: 52px; height: 52px; border-radius: 12px; background: #F6F6F3; box-shadow: 0 0 0 1px rgba(17, 18, 20, .1); } .mc-stack img + img { margin-left: -16px; }
+.mc-stack { flex: none; display: flex; } .mc-stack img { width: 52px; height: 52px; object-fit: cover; object-position: 50% 25%; border-radius: 12px; background: #F6F6F3; box-shadow: 0 0 0 1px rgba(17, 18, 20, .1); } .mc-stack img + img { margin-left: -16px; }
 
 @media (max-width: 860px) {
   .mc.is-detail { grid-template-columns: minmax(0, 1fr); } .mc.is-detail .mc-all { display: none; }
   .mc-sheet { border-left: 0; } .mc-bar { padding: 0 20px; }
   .mc-head { padding: 16px 20px 0; } .mc-names { gap: 18px; } .mc-names a { font-size: 32px; } .mc-head p { font-size: 16px; }
   .mc-more { padding: 14px 20px 40px; gap: 4px 22px; }
-  .mc-stage { grid-template-columns: 1fr 1fr; padding: 28px 20px 4px; } .mc-art { grid-column: 1 / -1; grid-row: 1; width: min(100%, 560px); } .mc-art .mc-vinyl { --r: 1.42; }
+  .mc-stage { grid-template-columns: 1fr 1fr; padding: 28px 20px 4px; } .mc-art { grid-column: 1 / -1; grid-row: 1; width: min(100%, 560px); } div.mc-art { width: min(72%, 320px); justify-self: center; } .mc-art .mc-vinyl { --r: 1.42; }
   .mc-turn { position: static; translate: none; margin-top: 10px; } .mc-turn[data-mc="prev"] { justify-self: start; margin-left: -12px; } .mc-turn[data-mc="next"] { justify-self: end; margin-right: -12px; }
   .mc-info { padding: 8px 20px 48px; } .mc-info h3 { font-size: 27px; } .mc-text { font-size: 17.5px; } .mc-facts { grid-template-columns: 104px 1fr; }
 }

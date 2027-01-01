@@ -50,9 +50,17 @@ The form opens the visitor's email app with the message pre-filled, so no server
 
 The Den's Music part shows what's playing now, or what was played last. `api/spotify.js` runs on Vercel and asks Spotify; `spotify.js` draws the card. The keys are environment variables in Vercel and are never in this repo. The connection lasts 6 months, then the connect script has to be run again. The local preview can't run `api/`, so the card says Spotify is quiet there.
 
+## The walls in the Den
+
+`wall.js` draws both walls, the records and the posters: it hangs them on the inside of a sphere, fits that to the screen and opens the sheet beside it. `music.js` and `watching.js` only say what goes on each wall, and `music.css` styles both.
+
+## Favourites in the Den
+
+`watching.js` holds the shows and films, one line each: picture name, title, years, group, length, made by, text. Posters are 540 × 810 WebP files in `assets/watching/`, and the full-size ones are kept outside the site in `../posters/`. When you add one, update the line under "My favourites" in `den.html` too.
+
 ## Music collection in the Den
 
-`music.js` holds the artists and albums, and `music.css` draws the records. They hang on the inside of a sphere that `music.js` fits to the screen; the one you point at comes forward at twice its size. Each album is one line: picture name, title, date, type, guest, text, and two colours for the record's label. Add `'ice'` or `'diamond'` after the colours for a special record (`assets/music/ice.svg`, `diamond.svg`). An album without label colours has no cover yet and shows a plain sleeve with its title. Covers are 720px square WebP files in `assets/music/<artist>/`. Each artist is one block in `ARTISTS`, and the names at the top of the collection switch between them (`#music/burna-boy`). Artists without records are in the `MORE` list and show as names that open Spotify. When you add records, update the line under "My collection" in `den.html` too (it is only seen before the script runs). Full-size covers are kept outside the site in `../album-covers/`.
+`music.js` holds the artists and albums, and `music.css` draws the records. The one you point at comes forward at twice its size. Each album is one line: picture name, title, date, type, guest, text, and two colours for the record's label. Add `'ice'` or `'diamond'` after the colours for a special record (`assets/music/ice.svg`, `diamond.svg`). An album without label colours has no cover yet and shows a plain sleeve with its title. Covers are 720px square WebP files in `assets/music/<artist>/`. Each artist is one block in `ARTISTS`, and the names at the top of the collection switch between them (`#music/burna-boy`). Artists without records are in the `MORE` list and show as names that open Spotify. When you add records, update the line under "My collection" in `den.html` too (it is only seen before the script runs). Full-size covers are kept outside the site in `../album-covers/`.
 
 ## Change colours or fonts
 
