@@ -519,7 +519,7 @@
   var playing = den.classList.contains('is-playing'); // the dishes pulse while Spotify is on
   window.addEventListener('den:playing', function (e) { playing = e.detail; wake(); });
   var open = null, hover = null, W = 0, H = 0, dpr = 1, wide = true;
-  var cam = { x: 0, y: .75, z: 0, d: 20 }, spin = -.75, pitch = .24, vel = 0, drag = null, moved = false, ring = 0, clock = 0, mats = {};
+  var cam = { x: 0, y: .75, z: 0, d: 20 }, spin = -.75, pitch = .24, vel = 0, drag = null, moved = false, ring = 0, clock = 0, near = 0, mats = {};
 
   var quality = 1, drift = 1; // sharpness, and how much the station moves by itself (0 = resting)
   function resize() {
@@ -532,7 +532,7 @@
 
   function step(dt) {
     var e = still ? 1 : 1 - Math.exp(-dt * 4.2), sel = open && parts[open], live = dt * drift;
-    clock += live;
+    clock += live; near += ((open === 'random' ? 1 : 0) - near) * e;
     if (!still) ring += live * .22;
     // The station opens at the chosen part: everything above lifts, everything below drops
     Object.keys(parts).forEach(function (k) {
@@ -568,7 +568,8 @@
       mats[k] = k === 'off-duty' ? mul(m, rotY(ring)) : m;
     });
   }
-  function drone(tilt) { var a = still ? .4 : .4 + Math.sin(clock * .16) * .35; return apply(tilt, [Math.sin(a) * 2.6 + .3, 2.55 + Math.sin(clock * .7) * .08, Math.cos(a) * 1.2]); }
+  // The satellite drifts around the station. While Random is open it waits on the left, out of reach of the dishes (near = 1), so the station stays clear of the text
+  function drone(tilt) { var s = still ? 0 : Math.sin(clock * .16), a = (.4 + s * .35) * (1 - near) + (-.5 + s * .08) * near; return apply(tilt, [Math.sin(a) * 2.6 + .3, 2.55 + Math.sin(clock * .7) * .08, Math.cos(a) * (1.2 + near)]); }
 
   function render() {
     var P = lens(), dark = isDark(), ids = Object.keys(parts);
