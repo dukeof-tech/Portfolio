@@ -53,7 +53,7 @@
     <!--
       THE DEN
       Each part of the 3D station (den.js) opens the panel with the same id.
-      A part without a panel (off-duty, sundays, food) is still drawn but can't be opened.
+      A part without a panel (crew, off-duty, sundays, food) is still drawn but can't be opened.
     -->
     <canvas class="den-sky" aria-hidden="true"></canvas>
     <canvas class="den-earth" aria-hidden="true"></canvas>
@@ -63,7 +63,6 @@
         <h1>The Den</h1>
         <p>Everything about me that doesn't fit in a case study, kept in orbit.</p>
         <ul class="den-list">
-          <li><a href="#crew" data-go="crew">Crew</a></li>
           <li><a href="#music" data-go="music">Music <span data-spotify-tag></span></a></li>
           <li><a href="#school" data-go="school">School</a></li>
           <li><a href="#watching" data-go="watching">Watching</a></li>
@@ -73,12 +72,6 @@
         <p class="den-hint">Pick a part, or drag the station to turn it.</p>
       </div>
       <div class="den-panels">
-          <article class="den-panel" id="crew" data-panel="crew">
-            <p class="den-label">Crew</p>
-            <h2 tabindex="-1">Crew: one</h2>
-            <img class="den-photo" src="assets/photo-2-580.webp" width="580" height="777" alt="Duke seated on a clear chair">
-            <p>Dennis on paper, Duke everywhere else. I design products and build the front-end too. And yes, the chair is see-through.</p>
-          </article>
           <article class="den-panel" id="music" data-panel="music">
             <p class="den-label">Music</p>
             <h2 tabindex="-1">What I'm listening to</h2>

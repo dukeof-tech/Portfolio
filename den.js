@@ -648,7 +648,7 @@
     if (k === hover) return; hover = k;
     links.forEach(function (a) { a.classList.toggle('is-hot', a.dataset.go === k); }); wake();
   }
-  function show(k, focus) {
+  function show(k, focus, quiet) {
     if (ORDER.indexOf(k) < 0) k = null;
     var was = open; open = k; hover = null;
     links.forEach(function (a) { a.classList.remove('is-hot'); });
@@ -657,11 +657,12 @@
     if (focus) {
       window.scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' });
       var el = k ? den.querySelector('[data-panel="' + k + '"] h2') : den.querySelector('[data-go="' + was + '"]');
-      if (el) el.focus({ preventScroll: true });
+      if (el && !quiet) el.focus({ preventScroll: true });
     }
     wake();
   }
-  function go(k) { den.classList.add('can-move'); history.pushState(null, '', k ? '#' + k : location.pathname + location.search); show(k, true); }
+  // quiet: clicked on the station itself, so there is no keyboard focus to put back
+  function go(k, quiet) { den.classList.add('can-move'); history.pushState(null, '', k ? '#' + k : location.pathname + location.search); show(k, true, quiet); }
   links.forEach(function (a) {
     a.addEventListener('click', function (e) { e.preventDefault(); go(a.dataset.go); });
     a.addEventListener('mouseenter', function () { setHover(a.dataset.go); }); a.addEventListener('mouseleave', function () { setHover(null); });
@@ -689,16 +690,19 @@
   canvas.addEventListener('pointerdown', function (e) { drag = { x: e.clientX, y: e.clientY, t: e.timeStamp }; moved = false; canvas.setPointerCapture(e.pointerId); });
   canvas.addEventListener('pointermove', function (e) {
     var b = canvas.getBoundingClientRect();
-    if (!drag) { if (e.pointerType === 'mouse') { var k = pick(e.clientX - b.left, e.clientY - b.top); setHover(k === open ? null : k); canvas.style.cursor = k && k !== open ? 'pointer' : 'grab'; } return; }
+    if (!drag) { if (e.pointerType === 'mouse') { var k = pick(e.clientX - b.left, e.clientY - b.top); setHover(k === open ? null : k); canvas.style.cursor = !k ? 'grab' : k === open ? 'zoom-out' : 'pointer'; } return; }
     var dx = e.clientX - drag.x, dy = e.clientY - drag.y, dt = Math.max(8, e.timeStamp - drag.t) / 1000;
     if (!moved && Math.hypot(dx, dy) < 5) return;
     moved = true; canvas.style.cursor = 'grabbing';
     spin += dx * .008; pitch = Math.max(-.7, Math.min(1, pitch + dy * .005)); vel = Math.max(-4, Math.min(4, dx * .008 / dt));
     drag = { x: e.clientX, y: e.clientY, t: e.timeStamp }; wake();
   });
+  // Click a part to open it, and click it again to go back to the whole station.
+  // The short wait keeps a double click from opening and closing it at once.
+  var openedAt = -1e9;
   canvas.addEventListener('pointerup', function (e) {
     var b = canvas.getBoundingClientRect(); drag = null; canvas.style.cursor = 'grab';
-    if (!moved) { var k = pick(e.clientX - b.left, e.clientY - b.top); if (k && k !== open) go(k); }
+    if (!moved) { var k = pick(e.clientX - b.left, e.clientY - b.top); if (!k) return; if (k !== open) { openedAt = e.timeStamp; go(k); } else if (e.timeStamp - openedAt > 450) go(null, true); }
   });
   canvas.addEventListener('pointercancel', function () { drag = null; });
   canvas.addEventListener('pointerleave', function () { setHover(null); });
